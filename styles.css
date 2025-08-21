@@ -1,0 +1,196 @@
+:root{
+    --body-bgcolor: hsl(171, 29%, 78%);
+    --text-color: hsl(186, 14%, 26%);
+    --input-border-color: hsl(172, 70%, 45%);
+    --input-text-color: hsl(183, 100%, 15%);
+    --input-focus-bgcolor: hsl(189, 47%, 97%);
+    --input-bgcolor: hsla(190, 6%, 80%, 0.51) ;
+    --error-color: red;
+    --button-bgcolor: hsl(182, 97%, 13%);
+    --white-color: white;
+    --result-span-color: hsl(172, 61%, 47%);
+    --result-people-color: hsl(186, 21%, 66%);
+    --selected-button-color: hsl(166, 48%, 67%);
+    --result-color: #fff;
+}
+*{
+    box-sizing: border-box;
+}
+body{
+    background-color: var(--body-bgcolor);
+    margin: 0;
+    color: var(--text-color);
+}
+header{
+    text-align: center;
+    margin-block: 2.5rem;
+}
+main{
+    background-color: var(--white-color);
+    padding-block: 1rem;
+    padding-inline: 1.5rem;
+    border-radius: 1rem;
+    margin-block-end: 2rem;
+}
+input:hover,button:hover{
+    cursor: pointer;
+}
+input:focus , input:hover{
+    outline: none;
+    border: 2px solid var(--input-border-color);
+    background-color: var(--input-focus-bgcolor);
+    color: var(--input-text-color);
+    font-weight: bold;
+}
+input:not(#tip){
+    width: 100%;
+    font-size: 1.5rem;
+}
+input{
+    text-align: right;
+    padding-inline-end: 0.5rem;
+    background-color: var(--input-bgcolor) ;
+    border: none;
+}
+input,button{
+    height: 2.5rem;
+}
+label{
+    display: block;
+    margin-block-end: 0.5rem;
+}
+.error-box{
+    display: flex;
+    justify-content: space-between;
+}
+.error-box > span{
+    color: var(--error-color);
+}
+.calculator-data > section{
+    margin-block-end: 2rem;
+}
+#bill{
+    background-image: url("./images/icon-dollar.svg");
+}
+#people{
+    background-image: url("./images/icon-person.svg");
+}
+#bill , #people{
+    background-repeat: no-repeat;
+    background-position: 5% 50%;
+}
+.tip-section{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-areas: "label label"
+                         "button1 button2"
+                         "button3 button4"
+                         "button5 input";
+    gap: 1rem;
+}
+.tip-section > div{grid-area: label;}
+.button1 {grid-area: button1}
+.button2 {grid-area: button2}
+.button3 {grid-area: button3}
+.button4 {grid-area: button4}
+.button5 {grid-area: button5}
+#tip {grid-area: input; width: 100%; font-size: 1.2rem;}
+
+.tip-section > button{
+    background-color: var(--button-bgcolor);
+    border: none;
+    border-radius: 0.5rem;
+    color: var(--white-color);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.tip-section > button:hover{
+    color: var(--input-text-color);
+    background-color: var(--body-bgcolor);
+}
+.calculator-result{
+    padding-block-start: 2rem;
+    padding-inline: 1rem;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--input-text-color);
+    border-radius: 1rem;
+    color: var(--result-color);
+}
+.calculator-result > *{
+    margin-block-end: 1rem;
+}
+.calculator-result > section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.calculator-result > section > span{
+    font-size: 1.5rem;
+    color: var(--result-span-color);
+    font-weight: 600;
+}
+.result-text > span{
+    display: block;
+}
+.result-text > span:last-of-type{
+    font-size: 0.8rem;
+    margin-block-start: 0.4rem;
+    color: var(--result-people-color);
+}
+.calculator-result > button{
+    width: 100%;
+    color: var(--input-text-color);
+    background-color: var(--result-span-color);
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+}
+.calculator-result > button:hover{
+    background-color: var(--body-bgcolor);
+}
+.tip-section > button.selected{
+    background-color: var(--selected-button-color);
+}
+@media (min-width: 600px){
+    main{
+        width: clamp(30rem, 19.286rem + 28.571vw, 45rem);
+        display: flex;
+        gap: 1.5rem;
+        margin: auto;
+    }
+    header{
+        margin-block: clamp(2.5rem, 1.786rem + 1.905vw, 3.5rem);
+    }
+    .calculator-result{
+        width: 100%;
+        padding-block-end: 1rem;
+        padding-inline: 1.5rem;
+    }
+    .calculator-result > section > span{
+        font-size: clamp(1.5rem, 0.25rem + 2.5vw, 2.5rem);
+    }
+    .calculator-result > section:first-of-type{
+        margin-block-end: 1rem;
+    }
+    .result-text > span{
+        font-size: clamp(0.8rem, 0.657rem + 0.381vw, 1rem);
+    }
+    .calculator-result > button{
+        margin-top: auto;
+        font-size: clamp(0.9rem, 0.65rem + 0.667vw, 1.25rem);
+    }
+    footer{
+        position: absolute;
+        width: 100%;
+        bottom: 0;
+    }
+}
+@media (min-width: 900px){
+    .tip-section{
+        grid-template-columns: repeat(3,1fr);
+        grid-template-areas: "label label label"
+                   "button1 button2 button3"
+                   "button4 button5 input";
+    }
+}

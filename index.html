@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel = "stylesheet" href = "./styles.css">
+  <script src="./script.js" defer></script>
+  
+  <title>Frontend Mentor | Tip calculator app</title>
+
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="./images/logo.svg">
+  </header>
+  <main>
+    
+    <article class = "calculator-data">
+      <section>
+        <div class = "error-box">
+          <label for = "bill">Bill</label>
+          <span class = "bill-error"></span>
+        </div>
+        <input type = "number" id = "bill" placeholder = "0">
+      </section>
+
+      <section class = "tip-section">
+        <div class = "error-box">
+          <label for = "tip">Select Tip %</label>
+          <span class = "tip-error"></span>
+        </div>
+        <button class = "button1">5%</button>
+        <button class = "button2">10%</button>
+        <button class = "button3">15%</button>
+        <button class = "button4">25%</button>
+        <button class = "button5">50%</button>
+        <input type = "number" id = "tip" placeholder="Custom">
+      </section>
+
+      <section>
+        <div class = "error-box">
+          <label for = "people">Number of People</label>
+          <span class="people-error"></span>
+        </div>
+        <input type = "number" id = "people" placeholder="0">
+      </section>
+    </article>
+    <article class = "calculator-result">
+      <section>
+        <div class="result-text">
+          <span>Tip Amount</span>
+          <span>/ person</span>
+        </div>
+        <span class = "tip-result">$0.00</span>
+      </section>
+
+      <section>
+        <div class = "result-text">
+          <span>Total</span>
+          <span>/ person</span>
+        </div>
+       <span class = "bill-result">$0.00</span>
+      </section>
+
+      <button id = "reset">Reset</button>
+    </article>
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+</body>
+</html>
